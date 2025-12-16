@@ -1,0 +1,418 @@
+/* ======================================= */
+/* 0. ESTILOS BASE, RESET Y VARIABLES CSS */
+/* ======================================= */
+
+:root {
+    /* Paleta de Colores Profesionales */
+    --color-principal: #004d99; /* Azul Corporativo (Confianza, Logística) */
+    --color-acento: #ffc107; /* Amarillo/Dorado (Atención, CTA) */
+    --color-fondo-claro: #f4f7f9;
+    --color-fondo-blanco: #ffffff;
+    --color-texto-oscuro: #333;
+    --color-texto-claro: #fff;
+
+    /* Sombras y Transiciones */
+    --sombra-suave: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --sombra-card-hover: 0 10px 20px rgba(0, 0, 0, 0.15);
+    --transicion-rapida: 0.3s ease;
+}
+
+/* Aplicación de Variables en Estilos Base */
+* {
+    /* Uso de la propiedad box-sizing en * es una buena práctica y se mantiene */
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo-claro);
+    color: var(--color-texto-oscuro);
+    line-height: 1.6;
+    /* Suaviza el desplazamiento hacia las anclas */
+    scroll-behavior: smooth; 
+}
+
+h2, h3 {
+    color: var(--color-principal);
+    text-align: center;
+    margin-bottom: 25px; /* Aumento de margen para mejor separación */
+}
+
+section, aside {
+    padding: 70px 20px; /* Aumento de padding vertical */
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* ======================================= */
+/* 1. HEADER Y NAVEGACIÓN */
+/* ======================================= */
+header {
+    background-color: var(--color-principal); 
+    color: var(--color-texto-claro);
+    padding: 15px 0;
+    box-shadow: var(--sombra-suave);
+    /* Se añade 'sticky' para fijar el menú, mejorando la navegación */
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 2em; /* Ligeramente más grande */
+    font-weight: 800; /* Más audaz */
+    color: var(--color-acento); /* Destaca el logo con el color de acento */
+}
+
+.main-nav a {
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    margin-left: 25px; /* Más espacio entre enlaces */
+    font-size: 1.05em;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: var(--transicion-rapida);
+}
+
+.main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.25); /* Tono más visible en hover */
+}
+/* Estilo para el enlace activo (si se usa JavaScript o la página actual) */
+.main-nav a.active-link {
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 6px;
+}
+
+/* ======================================= */
+/* 2. SECCIÓN HERO (INICIO) */
+/* ======================================= */
+.hero {
+    background: var(--color-principal);
+    /* Se mejora la mezcla para un contraste óptimo */
+    background-image: linear-gradient(rgba(0, 77, 153, 0.75), rgba(0, 77, 153, 0.65)), url('img/carga pesado.jpg'); 
+    background-size: cover;
+    background-position: center;
+    color: var(--color-texto-claro);
+    padding: 140px 20px; /* Más relleno vertical */
+    text-align: center;
+    min-height: 70vh; /* Altura mínima mayor */
+    border-radius: 0 0 20px 20px; /* Bordes redondeados más suaves */
+    /* Uso de Flexbox para centrar el contenido perfectamente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h2 {
+    color: var(--color-texto-claro);
+    font-size: 3.5em; /* Fuente más grande para impacto */
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+.hero p {
+    font-size: 1.25em;
+    max-width: 700px;
+    margin-bottom: 30px;
+}
+
+#hero-btn {
+    background-color: var(--color-acento); 
+    color: var(--color-principal);
+    border: none;
+    padding: 14px 30px; /* Botón más grande */
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color var(--transicion-rapida), transform 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#hero-btn:hover {
+    background-color: #ffaa00; /* Tono más oscuro de acento */
+    transform: scale(1.05); /* Ligeramente más dramático */
+}
+
+/* ======================================= */
+/* 3. SERVICIOS (Responsive Cards) */
+/* ======================================= */
+.servicios {
+    background-color: var(--color-fondo-claro);
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px; /* Más separación entre tarjetas */
+    margin-top: 40px;
+}
+
+.card {
+    background: var(--color-fondo-blanco);
+    border-top: 5px solid var(--color-acento); /* Línea de acento visual */
+    border-radius: 10px;
+    padding: 30px;
+    width: 320px; /* Ligeramente más ancho */
+    text-align: center;
+    box-shadow: var(--sombra-suave);
+    transition: transform var(--transicion-rapida), box-shadow var(--transicion-rapida);
+    color: var(--color-texto-oscuro); 
+}
+.card h3 {
+    color: var(--color-principal); 
+    margin-top: 10px;
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Elevación más notable */
+    box-shadow: var(--sombra-card-hover);
+}
+
+.service-icon {
+    width: 90px; /* Icono más grande */
+    height: 90px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 50%; /* Iconos circulares (si las imágenes lo permiten) */
+    border: 3px solid var(--color-principal);
+}
+
+/* ======================================= */
+/* 4. CONTACTO Y FORMULARIO */
+/* ======================================= */
+.contacto {
+    background-color: var(--color-fondo-blanco);
+    border-top: 1px solid #eee;
+    text-align: center;
+    /* Se añade un poco de sombra sutil a la sección */
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.03); 
+}
+
+.contacto-form {
+    max-width: 550px; /* Ligeramente más ancho */
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--color-fondo-claro); /* Usa el color de fondo de la página */
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.contacto-form label {
+    display: block;
+    text-align: left;
+    margin-bottom: 20px;
+    font-weight: 600; /* Más peso */
+    color: var(--color-texto-oscuro); 
+}
+
+.contacto-form input,
+.contacto-form textarea {
+    /* Mantenemos el estilo limpio */
+    padding: 12px; 
+    border: 1px solid #bbb; /* Borde más definido */
+    border-radius: 5px;
+    margin-top: 8px;
+    transition: border-color 0.3s;
+}
+
+.contacto-form input:focus,
+.contacto-form textarea:focus {
+    border-color: var(--color-principal); /* Borde azul al enfocar */
+    outline: none;
+}
+
+#enviar-btn {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    padding: 15px 20px; /* Botón más alto */
+    font-size: 1.1em;
+    border-radius: 5px;
+    transition: background-color var(--transicion-rapida);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#enviar-btn:hover {
+    background-color: #003a73; /* Tono de azul más oscuro */
+}
+
+
+/* ======================================= */
+/* 5. SECCIÓN DE AUDIO */
+/* ======================================= */
+#audio-player {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #eaf3f8; /* Tono azulado más suave y profesional */
+    border: none;
+    margin: 30px auto;
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: var(--sombra-suave);
+}
+
+/* ======================================= */
+/* 6. SECCIÓN DE VIDEO */
+/* ======================================= */
+.video-container {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: var(--color-fondo-blanco); 
+}
+
+/* Uso de un contenedor para mantener la relación de aspecto en el video (Mejora) */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.video-responsive video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+/* Tu selectores originales (se mantienen y se les añade max-width) */
+.video-container video {
+    max-width: 600px; 
+    border-radius: 8px; 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* ======================================= */
+/* 7. MARCA PERSONAL Y ASIDE */
+/* ======================================= */
+aside {
+    background-color: #fff8e1; /* Tono más suave del acento */
+    color: #a07a00; /* Texto más oscuro y legible */
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #ffe082;
+    margin: 40px auto; /* Más margen */
+}
+
+aside h3 {
+    color: #a07a00;
+}
+aside p {
+    font-size: 1.1em;
+}
+
+#marca-personal {
+    background-color: var(--color-fondo-blanco);
+    padding: 60px 20px;
+    border-top: 1px solid #eee;
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.03); 
+}
+
+.card-identidad {
+    max-width: 500px; /* Ligeramente más ancho */
+    margin: 30px auto;
+    padding: 35px;
+    background: var(--color-fondo-claro);
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+}
+
+.foto-identidad {
+    width: 140px; /* Imagen más grande */
+    height: 140px;
+    border-radius: 50%;
+    margin-bottom: 25px;
+    border: 5px solid var(--color-principal);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ======================================= */
+/* 8. FOOTER */
+/* ======================================= */
+footer {
+    background-color: #1a1a1a; /* Negro muy oscuro, más elegante */
+    color: #bbb;
+    padding: 30px 0; /* Más relleno */
+    text-align: center;
+    font-size: 0.95em;
+    border-top: 5px solid var(--color-acento); /* Línea de acento al pie */
+}
+
+footer p a {
+    color: var(--color-acento); /* Enlace del acento */
+    text-decoration: none;
+    transition: color var(--transicion-rapida);
+}
+
+footer p a:hover {
+    color: #ffaa00;
+}
+
+
+/* ======================================= */
+/* 9. MEDIA QUERIES (RESPONSIVE) */
+/* ======================================= */
+@media (max-width: 768px) {
+    /* Mantener tu lógica de apilamiento para el header */
+    .main-header {
+        flex-direction: column;
+        gap: 15px; /* Más espacio */
+    }
+    .main-nav a {
+        margin: 0 8px; /* Reducción de margen horizontal */
+        font-size: 0.95em;
+    }
+    .hero {
+        padding: 80px 20px;
+        min-height: 50vh;
+    }
+    .hero h2 {
+        font-size: 2.8em;
+    }
+    .cards-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+    .card {
+        width: 100%;
+        max-width: 400px; /* Establece un máximo para móviles grandes */
+        margin: 0 auto;
+    }
+    .card-identidad {
+        padding: 20px;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Refinamiento para móviles pequeños */
+    .main-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+    .main-nav a {
+        margin: 0;
+        text-align: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
